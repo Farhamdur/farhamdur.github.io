@@ -221,3 +221,6 @@ html.dark .button.primary { color: #09111c; }
   .button, .card, .record, .icon-button, .status { border: 1px solid ButtonText; }
   :focus-visible { outline-color: Highlight; }
 }
+
+.record summary { cursor: pointer; font-weight: 700; }
+.record ol li + li { margin-top: 0.8rem; }

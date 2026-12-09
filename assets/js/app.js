@@ -6,8 +6,12 @@
   const desktopQuery = window.matchMedia("(min-width: 768px)");
 
   function preferredTheme() {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // Storage may be unavailable in a local preview.
+    }
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
@@ -32,8 +36,12 @@
 
   themeButton?.addEventListener("click", function () {
     const next = root.classList.contains("dark") ? "light" : "dark";
-    localStorage.setItem("theme", next);
     setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The theme still applies for this page.
+    }
   });
 
   menuButton?.addEventListener("click", function () {
